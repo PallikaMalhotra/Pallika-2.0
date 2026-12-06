@@ -1,32 +1,196 @@
 [
-  {"q": "Where do you study?", "expect": "Education > Thapar Institute of Engineering & Technology"},
-  {"q": "When do you graduate?", "expect": "Education > Thapar Institute of Engineering & Technology"},
-  {"q": "What's your degree?", "expect": "Education > Thapar Institute of Engineering & Technology"},
-  {"q": "Were you part of any student clubs?", "expect": "Education > Position of responsibility"},
-  {"q": "What was your role at Makeathon 7?", "expect": "Education > Position of responsibility"},
-  {"q": "What did you do at Jio?", "expect": "Work Experience > Jio Platforms Limited — AI and Data Intern"},
-  {"q": "Have you worked on speech AI or wake-word detection?", "expect": "Work Experience > Jio Platforms Limited — AI and Data Intern"},
-  {"q": "Have you used Snowflake?", "expect": "Work Experience > Jio Platforms Limited — AI and Data Intern"},
-  {"q": "How did you reduce GPU inference latency?", "expect": "Work Experience > Jio Platforms Limited — AI and Data Intern"},
-  {"q": "Tell me about your marketing internship", "expect": "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"},
-  {"q": "Do you know SEO?", "expect": "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"},
-  {"q": "How many backlinks did you build?", "expect": "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"},
-  {"q": "Walk me through RetailAI", "expect": "Projects > RetailAI"},
-  {"q": "Have you built ETL pipelines with data quality checks?", "expect": "Projects > RetailAI"},
-  {"q": "How did you cut Athena costs?", "expect": "Projects > RetailAI"},
-  {"q": "Do you have experience writing tests and CI?", "expect": "Projects > RetailAI"},
-  {"q": "What is a reconciliation engine and did you build one?", "expect": "Projects > RetailAI"},
-  {"q": "How was this chatbot built?", "expect": "Projects > Pallika 2.0 (this digital twin)"},
-  {"q": "What is RAG and have you used it?", "expect": "Projects > Pallika 2.0 (this digital twin)"},
-  {"q": "Have you done computer vision?", "expect": "Projects > PlantPulse"},
-  {"q": "What accuracy did your CNN get?", "expect": "Projects > PlantPulse"},
-  {"q": "Have you deployed a model with Flask?", "expect": "Projects > PlantPulse"},
-  {"q": "What programming languages do you know?", "expect": "Technical Skills > Programming languages"},
-  {"q": "Do you know C++?", "expect": "Technical Skills > Programming languages"},
-  {"q": "Which cloud platforms have you used?", "expect": "Technical Skills > Cloud and databases"},
-  {"q": "Do you know Docker and Kubernetes?", "expect": "Technical Skills > DevOps and data solutions"},
-  {"q": "Have you used CAD software?", "expect": "Technical Skills > Engineering tools"},
-  {"q": "How can I contact you?", "expect": "About Me > How to reach me"},
-  {"q": "What's your GitHub?", "expect": "About Me > How to reach me"},
-  {"q": "Introduce yourself", "expect": "About Me > Who I am"}
+ {
+  "q": "Where do you study?",
+  "expect": [
+   "Education > Thapar Institute of Engineering & Technology",
+   "Quick Facts > College and university",
+   "Quick Facts > Branch and degree",
+   "Quick Facts > Batch, current year and graduation"
+  ]
+ },
+ {
+  "q": "When do you graduate?",
+  "expect": [
+   "Education > Thapar Institute of Engineering & Technology",
+   "Quick Facts > College and university",
+   "Quick Facts > Branch and degree",
+   "Quick Facts > Batch, current year and graduation"
+  ]
+ },
+ {
+  "q": "What's your degree?",
+  "expect": [
+   "Education > Thapar Institute of Engineering & Technology",
+   "Quick Facts > College and university",
+   "Quick Facts > Branch and degree",
+   "Quick Facts > Batch, current year and graduation"
+  ]
+ },
+ {
+  "q": "Were you part of any student clubs?",
+  "expect": [
+   "Education > Position of responsibility",
+   "Quick Facts > Clubs and leadership"
+  ]
+ },
+ {
+  "q": "What was your role at Makeathon 7?",
+  "expect": [
+   "Education > Position of responsibility",
+   "Quick Facts > Clubs and leadership"
+  ]
+ },
+ {
+  "q": "What did you do at Jio?",
+  "expect": [
+   "Work Experience > Jio Platforms Limited — AI and Data Intern"
+  ]
+ },
+ {
+  "q": "Have you worked on speech AI or wake-word detection?",
+  "expect": [
+   "Work Experience > Jio Platforms Limited — AI and Data Intern"
+  ]
+ },
+ {
+  "q": "Have you used Snowflake?",
+  "expect": [
+   "Work Experience > Jio Platforms Limited — AI and Data Intern"
+  ]
+ },
+ {
+  "q": "How did you reduce GPU inference latency?",
+  "expect": [
+   "Work Experience > Jio Platforms Limited — AI and Data Intern"
+  ]
+ },
+ {
+  "q": "Tell me about your marketing internship",
+  "expect": [
+   "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"
+  ]
+ },
+ {
+  "q": "Do you know SEO?",
+  "expect": [
+   "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"
+  ]
+ },
+ {
+  "q": "How many backlinks did you build?",
+  "expect": [
+   "Work Experience > Predis AI — Digital Marketing & Business Strategy Intern"
+  ]
+ },
+ {
+  "q": "Walk me through RetailAI",
+  "expect": [
+   "Projects > RetailAI"
+  ]
+ },
+ {
+  "q": "Have you built ETL pipelines with data quality checks?",
+  "expect": [
+   "Projects > RetailAI"
+  ]
+ },
+ {
+  "q": "How did you cut Athena costs?",
+  "expect": [
+   "Projects > RetailAI"
+  ]
+ },
+ {
+  "q": "Do you have experience writing tests and CI?",
+  "expect": [
+   "Projects > RetailAI"
+  ]
+ },
+ {
+  "q": "What is a reconciliation engine and did you build one?",
+  "expect": [
+   "Projects > RetailAI"
+  ]
+ },
+ {
+  "q": "How was this chatbot built?",
+  "expect": [
+   "Projects > Pallika 2.0 (this digital twin)",
+   "Quick Facts > Projects at a glance"
+  ]
+ },
+ {
+  "q": "What is RAG and have you used it?",
+  "expect": [
+   "Projects > Pallika 2.0 (this digital twin)",
+   "Quick Facts > Projects at a glance"
+  ]
+ },
+ {
+  "q": "Have you done computer vision?",
+  "expect": [
+   "Projects > PlantPulse"
+  ]
+ },
+ {
+  "q": "What accuracy did your CNN get?",
+  "expect": [
+   "Projects > PlantPulse"
+  ]
+ },
+ {
+  "q": "Have you deployed a model with Flask?",
+  "expect": [
+   "Projects > PlantPulse"
+  ]
+ },
+ {
+  "q": "What programming languages do you know?",
+  "expect": [
+   "Technical Skills > Programming languages"
+  ]
+ },
+ {
+  "q": "Do you know C++?",
+  "expect": [
+   "Technical Skills > Programming languages"
+  ]
+ },
+ {
+  "q": "Which cloud platforms have you used?",
+  "expect": [
+   "Technical Skills > Cloud and databases"
+  ]
+ },
+ {
+  "q": "Do you know Docker and Kubernetes?",
+  "expect": [
+   "Technical Skills > DevOps and data solutions"
+  ]
+ },
+ {
+  "q": "Have you used CAD software?",
+  "expect": [
+   "Technical Skills > Engineering tools"
+  ]
+ },
+ {
+  "q": "How can I contact you?",
+  "expect": [
+   "About Me > How to reach me"
+  ]
+ },
+ {
+  "q": "What's your GitHub?",
+  "expect": [
+   "About Me > How to reach me"
+  ]
+ },
+ {
+  "q": "Introduce yourself",
+  "expect": [
+   "About Me > Who I am",
+   "Quick Facts > Name"
+  ]
+ }
 ]

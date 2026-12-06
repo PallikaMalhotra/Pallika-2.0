@@ -19,10 +19,16 @@ demo = gr.ChatInterface(
     description="I'm Pallika Malhotra's digital twin. Ask me about my projects, experience, skills or education.",
     examples=[
         "Tell me about yourself",
+        "Which college and branch are you in?",
+        "When do you graduate?",
         "What did you do at Jio?",
         "Walk me through RetailAI",
-        "What's your experience with AWS?",
+        "What accuracy did PlantPulse get?",
+        "What programming languages do you know?",
+        "Which cloud platforms have you used?",
+        "Were you part of any clubs?",
         "How was this chatbot built?",
+        "How can I contact you?",
     ],
 )
 

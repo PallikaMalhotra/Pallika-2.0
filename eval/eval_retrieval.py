@@ -26,8 +26,8 @@ def score(fn):
     misses = []
     for c in cases:
         titles = fn(c["q"])
-        top1 += bool(titles) and titles[0] == c["expect"]
-        if c["expect"] in titles:
+        top1 += bool(titles) and titles[0] in c["expect"]
+        if any(t in c["expect"] for t in titles):
             topk += 1
         else:
             misses.append((c["q"], titles[:1]))

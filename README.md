@@ -20,7 +20,9 @@ What's new compared with v1:
 - **Lightweight.** ONNX models via fastembed instead of PyTorch, so it fits on free hosting.
 - **Honest refusals.** I measured whether reranker scores could flag off-topic questions. They can't (the score ranges overlap), so the LLM is instructed to answer only from the retrieved context and to say "I don't know" otherwise.
 - **Conversation memory.** Follow-ups such as "what tools did you use there?" are rewritten into standalone queries.
-- **Measured.** `eval/` holds 30 labelled questions that compare v1-style dense retrieval against the v2 pipeline.
+- **Measured.**
+  - `eval/eval_answers.py` asks the live pipeline **56 questions** (basics, contact, experience, projects, skills, leadership, plus 5 it should refuse, like CGPA or salary) and checks every answer: **56/56 pass**.
+  - `eval/eval_retrieval.py` compares v1-style dense retrieval with the v2 pipeline on 30 labelled questions.
 
 ## Run it
 
@@ -32,6 +34,7 @@ copy .env.example .env        # then paste your Groq key (console.groq.com)
 python ingest.py              # build the index
 python app.py                 # open http://127.0.0.1:7860
 python eval\eval_retrieval.py # retrieval benchmark (no API key needed)
+python eval\eval_answers.py   # 56-question end-to-end test (needs the key)
 ```
 
 ## Teaching it more about me
