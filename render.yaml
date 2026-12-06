@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: pallika-2-0
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python ingest.py
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: USE_RERANKER
+        value: "0"          # free tier has 512 MB RAM; see config.py
+      - key: GROQ_API_KEY
+        sync: false         # you paste this in the Render dashboard
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
