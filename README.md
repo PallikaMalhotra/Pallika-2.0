@@ -19,9 +19,12 @@ What's new compared with v1:
 - **Reranking.** A small ONNX cross-encoder re-scores the candidates: hit@1 went from 73% (v1 dense only) to 87%.
 - **Lightweight.** ONNX models via fastembed instead of PyTorch, so it fits on free hosting.
 - **Honest refusals.** I measured whether reranker scores could flag off-topic questions. They can't (the score ranges overlap), so the LLM is instructed to answer only from the retrieved context and to say "I don't know" otherwise.
+- **Typo-tolerant.** Misspelled words are corrected against the knowledge-base vocabulary before search ("wich colege", "retial ai", "plant puls" all work).
+- **Complete answers to broad questions.** "Experience", "internships", "projects" or "skills" pull in the whole section, so every internship is covered, not just the top match.
+- **Never goes down on rate limits.** If the main model hits Groq's free daily limit, it automatically falls back to `gpt-oss-20b`, then `qwen3.8-27b`.
 - **Conversation memory.** Follow-ups such as "what tools did you use there?" are rewritten into standalone queries.
 - **Measured.**
-  - `eval/eval_answers.py` asks the live pipeline **56 questions** (basics, contact, experience, projects, skills, leadership, plus 5 it should refuse, like CGPA or salary) and checks every answer: **56/56 pass**.
+  - `eval/eval_answers.py` asks the pipeline **80 questions** (basics, contact, experience, projects, skills, leadership, misspelled questions, broad questions, casual doubts, plus 6 it should refuse, like CGPA or age) and checks every answer. Run a subset with `python eval\eval_answers.py typos broad`.
   - `eval/eval_retrieval.py` compares v1-style dense retrieval with the v2 pipeline on 30 labelled questions.
 
 ## Run it
@@ -34,7 +37,7 @@ copy .env.example .env        # then paste your Groq key (console.groq.com)
 python ingest.py              # build the index
 python app.py                 # open http://127.0.0.1:7860
 python eval\eval_retrieval.py # retrieval benchmark (no API key needed)
-python eval\eval_answers.py   # 56-question end-to-end test (needs the key)
+python eval\eval_answers.py   # 80-question end-to-end test (needs the key)
 ```
 
 ## Teaching it more about me

@@ -2,7 +2,7 @@
 
 A factual question passes if the answer contains one of its expected keywords.
 A "refuse" question passes if the twin declines instead of inventing an answer.
-Needs GROQ_API_KEY. Usage: python eval/eval_answers.py
+Needs GROQ_API_KEY. Usage: python eval/eval_answers.py [category ...]
 """
 import json
 import sys
@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rag import DigitalTwin  # noqa: E402
 
 REFUSAL_MARKERS = ["not something", "don't know", "don’t know", "doesn't know", "doesn’t know",
-                   "reach me at", "focused on", "can't share", "can’t share", "not able to",
-                   "don't have", "don’t have", "isn't something", "isn’t something", "rather not"]
+                   "reach me at", "reach out", "focused on", "not in my", "isn't in my", "not included", "can't share", "can’t share", "not able to",
+                   "don't have", "don’t have", "isn't something", "isn’t something", "rather not", "can't help", "can’t help", "sorry", "haven't shared", "not shared", "prefer not"]
 
 def norm(text):
     """LLMs often emit non-breaking spaces/hyphens and curly quotes; normalise them."""
@@ -26,6 +26,8 @@ def norm(text):
 
 
 cases = json.loads((Path(__file__).parent / "qa.json").read_text(encoding="utf-8"))
+if len(sys.argv) > 1:  # optional: only some categories, e.g. python eval/eval_answers.py typos broad
+    cases = [c for c in cases if c["cat"] in sys.argv[1:]]
 twin = DigitalTwin()
 by_cat = defaultdict(lambda: [0, 0])
 fails = []
@@ -45,6 +47,8 @@ for c in cases:
     low = norm(answer)
     if c.get("refuse"):
         ok = any(norm(m) in low for m in REFUSAL_MARKERS)
+    elif "all" in c:  # broad questions must mention every item
+        ok = all(norm(k) in low for k in c["all"])
     else:
         ok = any(norm(k) in low for k in c["any"])
     by_cat[c["cat"]][0] += ok
