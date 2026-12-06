@@ -26,3 +26,6 @@ I'm most interested in data engineering, machine learning and AI — building en
 
 ## Clubs and leadership
 I was a Core Member of the Microsoft Learn Student Chapter (MLSC) at Thapar from November 2023 to May 2025, and Marketing Coordinator for Makeathon 7.
+
+## Fresher status and job readiness
+Yes, I'm a fresher in hiring terms: I'm a final-year student graduating in 2027 with no full-time job yet. I'm not starting from zero, though: I bring two internships, including AI and data work at Jio Platforms, plus hands-on projects like RetailAI and PlantPulse.
