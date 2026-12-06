@@ -203,61 +203,54 @@ footer { display: none !important; }
 .glow { border-radius: 18px !important; background: rgba(9, 7, 20, .94) !important;
   border: 1px solid rgba(255, 255, 255, .08) !important; box-shadow: none !important; }
 
-/* Make Gradio's inner blocks see-through so the glass panel shows */
+/* Everything except the background wall is plain: neutral greys and white, no neon */
 #chat-panel, #side-panel {
   --block-background-fill: transparent; --background-fill-primary: transparent;
   --background-fill-secondary: rgba(255,255,255,.03); --block-border-color: transparent;
-  --border-color-primary: rgba(129,140,248,.22); --input-background-fill: rgba(15,12,35,.85);
-  --input-border-color: rgba(129,140,248,.35); --body-text-color: #e2e8f0; }
+  --border-color-primary: rgba(255,255,255,.10); --input-background-fill: #111114;
+  --input-border-color: rgba(255,255,255,.14); --body-text-color: #e5e5e5; }
 #chat-panel .block, #side-panel .block, #chat-panel .form { background: transparent !important; border: none !important; box-shadow: none !important; }
-#chatbot { background: rgba(6,5,13,.45) !important; border: 1px solid rgba(129,140,248,.18) !important; border-radius: 14px !important; }
-#chatbot .placeholder { text-align: center; margin: auto; color: #cbd5e1; }
-#chatbot .message.bot, #chatbot .bot .message { background: rgba(30,27,75,.65) !important; border: 1px solid rgba(129,140,248,.25) !important; }
-#chatbot .message.user, #chatbot .user .message { background: linear-gradient(90deg, rgba(79,70,229,.55), rgba(192,38,211,.45)) !important; border: none !important; }
-#chat-panel textarea { background: rgba(15,12,35,.85) !important; color: #e2e8f0 !important;
-  border: 1px solid rgba(129,140,248,.35) !important; transition: border-color .2s ease, box-shadow .2s ease; }
-#chat-panel textarea:focus { border-color: #c084fc !important; box-shadow: 0 0 14px rgba(192,132,252,.45) !important; }
+#chatbot { background: transparent !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 14px !important; }
+#chatbot .placeholder { text-align: center; margin: auto; color: #d4d4d4; }
+#chatbot .message.bot, #chatbot .bot .message { background: #18181b !important; border: 1px solid rgba(255,255,255,.08) !important; color: #e5e5e5 !important; }
+#chatbot .message.user, #chatbot .user .message { background: #27272a !important; border: none !important; color: #fafafa !important; }
+#chat-panel textarea { background: #111114 !important; color: #e5e5e5 !important; box-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.14) !important; }
+#chat-panel textarea:focus { border-color: rgba(255,255,255,.35) !important; box-shadow: none !important; }
 
 #hero { text-align: center; padding: 26px 16px 22px; margin-bottom: 14px; }
-#hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: .04em;
-  background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6, #67e8f9, #818cf8); background-size: 300% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: liquid 8s linear infinite; }
-@keyframes liquid { to { background-position: 300% 0; } }
-#hero p { margin: 8px 0 0; color: #cbd5e1; font-size: .95rem; }
+#hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: .04em; color: #fafafa; }
+#hero p { margin: 8px 0 0; color: #d4d4d4; font-size: .95rem; }
 
 #chat-panel, #side-panel { padding: 14px !important; }
 #chat-panel .bubble-wrap, #chat-panel [role="log"] { background: transparent !important; }
 
-.hud { padding: 4px 2px 8px; color: #e2e8f0; }
+.hud { padding: 4px 2px 8px; color: #e5e5e5; }
 .hud-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .level { font-weight: 800; letter-spacing: .03em; }
-.xp { font-weight: 800; color: #f472b6; }
-.bar { height: 10px; border-radius: 999px; background: rgba(148, 163, 184, .18); overflow: hidden; margin: 10px 0 6px; }
-.fill { height: 100%; border-radius: 999px; transition: width .9s cubic-bezier(.2, .9, .3, 1.2);
-  background: linear-gradient(90deg, #4f46e5, #c026d3, #db2777, #4f46e5); background-size: 300% 100%;
-  animation: liquid 3s linear infinite; box-shadow: 0 0 12px rgba(219, 39, 119, .6); }
-.hud-sub { font-size: .78rem; color: #94a3b8; }
-.win { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: .85rem; color: #fdf2f8;
-  background: linear-gradient(90deg, rgba(79,70,229,.35), rgba(219,39,119,.35)); border: 1px solid rgba(244,114,182,.5); }
+.xp { font-weight: 800; color: #fafafa; }
+.bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin: 10px 0 6px; }
+.fill { height: 100%; border-radius: 999px; background: #d4d4d4; transition: width .9s ease; }
+.hud-sub { font-size: .78rem; color: #a3a3a3; }
+.win { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: .85rem; color: #fafafa;
+  background: #18181b; border: 1px solid rgba(255,255,255,.14); }
 
-#board-title { margin: 14px 0 2px; font-weight: 800; letter-spacing: .12em; font-size: .8rem; color: #c4b5fd; }
-#board-hint { font-size: .75rem; color: #94a3b8; margin-bottom: 6px; }
+#board-title { margin: 14px 0 2px; font-weight: 800; letter-spacing: .12em; font-size: .8rem; color: #fafafa; }
+#board-hint { font-size: .75rem; color: #a3a3a3; margin-bottom: 6px; }
 .quest { justify-content: flex-start !important; text-align: left !important; font-weight: 600 !important;
   font-family: 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .02em;
-  background: rgba(30, 27, 75, .45) !important; color: #e0e7ff !important;
-  border: 1px solid rgba(129, 140, 248, .25) !important; border-radius: 12px !important;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease !important; }
-.quest:hover { transform: translateX(4px); border-color: #c084fc !important; background: rgba(76, 29, 149, .55) !important;
-  box-shadow: 0 0 18px rgba(192, 132, 252, .45), inset 0 0 12px rgba(192, 132, 252, .15); }
-.quest.done { color: #bbf7d0 !important; border-color: rgba(74, 222, 128, .55) !important;
-  background: rgba(20, 83, 45, .45) !important; box-shadow: 0 0 12px rgba(74, 222, 128, .25); }
-.quest.done::after { content: "CLEARED"; margin-left: auto; font-size: .68rem; letter-spacing: .14em; color: #4ade80; }
+  background: #141417 !important; color: #e5e5e5 !important; box-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.10) !important; border-radius: 12px !important;
+  transition: background .15s ease, border-color .15s ease !important; }
+.quest:hover { background: #1f1f23 !important; border-color: rgba(255,255,255,.22) !important; }
+.quest.done { color: #a3a3a3 !important; background: #0f0f12 !important; border-style: dashed !important; }
+.quest.done::after { content: "CLEARED"; margin-left: auto; font-size: .68rem; letter-spacing: .14em; color: #a3a3a3; }
 #reset { margin-top: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .14em;
-  background: transparent !important; color: #a5b4fc !important; border: 1px dashed rgba(129,140,248,.45) !important; }
-#reset:hover { color: #f9a8d4 !important; border-color: #f472b6 !important; box-shadow: 0 0 14px rgba(244,114,182,.35); }
+  background: transparent !important; color: #a3a3a3 !important; border: 1px dashed rgba(255,255,255,.18) !important; box-shadow: none !important; }
+#reset:hover { color: #fafafa !important; border-color: rgba(255,255,255,.35) !important; }
 #ask { font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-weight: 800 !important; letter-spacing: .06em;
-  background: linear-gradient(90deg, #4f46e5, #c026d3, #db2777) !important; border: none !important; }
-#ask:hover { box-shadow: 0 0 22px rgba(219, 39, 119, .55); }
+  background: #e5e5e5 !important; color: #0a0a0a !important; border: none !important; box-shadow: none !important; }
+#ask:hover { background: #ffffff !important; }
 """
 
 with gr.Blocks(title="Pallika 2.0", fill_width=True) as demo:
@@ -300,4 +293,4 @@ if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0" if "PORT" in os.environ else None,
                 server_port=int(os.environ.get("PORT", 7860)),
                 css=CSS, head=HEAD, js=JS,
-                theme=gr.themes.Base(primary_hue="indigo", secondary_hue="pink", neutral_hue="slate"))
+                theme=gr.themes.Base(primary_hue="zinc", secondary_hue="zinc", neutral_hue="zinc"))
