@@ -5,12 +5,27 @@ through it, and the area under the cursor lights up. Visitors earn XP for every
 question and clear a quest each time they discover a new side of me.
 """
 import os
+import sys
+import time
+from pathlib import Path
 
-import gradio as gr
+# Startup must not depend on the network. The build step already downloaded the models
+# into .models, so load them from disk: unauthenticated Hugging Face checks at startup
+# can be throttled and retried for many minutes, which made a Render deploy time out.
+if (Path(__file__).parent / ".models").exists():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
+sys.stdout.reconfigure(line_buffering=True)  # show startup logs on Render immediately
 
-from rag import DigitalTwin
+_t0 = time.time()
+print("Starting Pallika 2.0: loading models...")
+
+import gradio as gr  # noqa: E402
+
+from rag import DigitalTwin  # noqa: E402
 
 twin = DigitalTwin()
+print(f"Models loaded in {time.time() - _t0:.1f}s")
 
 # Order matters: this is how the quest board is shown. Jio is the main internship.
 QUESTS = [
