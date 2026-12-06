@@ -199,23 +199,9 @@ body, .gradio-container, gradio-app, .main, .wrap, .contain { background: transp
   padding: 20px clamp(16px, 3vw, 40px) !important; font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
 footer { display: none !important; }
 
-/* Liquid glowing border. A colour wheel spins behind each panel (::before) and a dark
-   glass layer (::after) covers all of it except a 3px rim, so the rim looks like liquid
-   light flowing around the edge. Uses transform animation only, no @property. */
-@keyframes rot { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes breathe { 0%, 100% { box-shadow: 0 0 18px rgba(99,102,241,.30), 0 0 50px rgba(236,72,153,.12); }
-                     50% { box-shadow: 0 0 28px rgba(168,85,247,.45), 0 0 80px rgba(34,211,238,.18); } }
-.glow { position: relative !important; isolation: isolate; overflow: hidden !important;
-  border-radius: 18px !important; border: none !important; background: transparent !important;
-  animation: breathe 5s ease-in-out infinite; transition: transform .35s ease; }
-.glow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 250vmax; height: 250vmax;
-  z-index: -2; pointer-events: none; transform: translate(-50%, -50%);
-  background: conic-gradient(#6366f1, #a855f7, #ec4899, #f59e0b, #22d3ee, #6366f1);
-  animation: rot 7s linear infinite; opacity: .75; transition: opacity .35s ease; }
-.glow::after { content: ""; position: absolute; inset: 3px; border-radius: 15px; z-index: -1; pointer-events: none;
-  background: rgba(9, 7, 20, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.glow:hover { animation: breathe 1.6s ease-in-out infinite; transform: translateY(-2px); }
-.glow:hover::before { opacity: 1; animation-duration: 2.2s; }
+/* Plain panels: dark, a thin neutral edge, no colour or glow */
+.glow { border-radius: 18px !important; background: rgba(9, 7, 20, .94) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important; box-shadow: none !important; }
 
 /* Make Gradio's inner blocks see-through so the glass panel shows */
 #chat-panel, #side-panel {
