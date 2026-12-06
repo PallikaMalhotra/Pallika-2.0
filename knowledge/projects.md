@@ -8,7 +8,7 @@ RetailAI is a retail data engineering and reconciliation project built with Pyth
 - I implemented API-based data retrieval, automated exception handling, and Power BI dashboards to monitor reconciliation results and data-quality metrics.
 
 ## Pallika 2.0 (this digital twin)
-Pallika 2.0 is a conversational AI digital twin of me — the thing you're talking to right now. It uses Retrieval-Augmented Generation (RAG): my knowledge base is split into chunks, embedded with SentenceTransformers, indexed in FAISS and combined with BM25 keyword search, then a Groq-hosted Llama model writes answers grounded in the retrieved chunks. It runs in a Gradio chat interface.
+Pallika 2.0 is a conversational AI digital twin of me — the thing you're talking to right now. It uses Retrieval-Augmented Generation (RAG): my knowledge base is split into chunks, embedded with SentenceTransformers, indexed in FAISS and combined with BM25 keyword search, then an LLM hosted on Groq (gpt-oss-120b) writes answers grounded in the retrieved chunks. It runs in a Gradio chat interface.
 
 ## PlantPulse
 PlantPulse is a plant disease detection app built with Python, a CNN, deep learning and Flask. It has a live website.

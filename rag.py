@@ -32,7 +32,7 @@ Rules:
 CONTEXT:
 {context}"""
 
-REWRITE_PROMPT = """Rewrite the user's last message as a standalone search query about Pallika, resolving pronouns using the conversation. Output only the query.
+REWRITE_PROMPT = """Rewrite the user's last message as a short standalone search query, resolving pronouns like "there" or "it" using the conversation. Do NOT add Pallika's name (every query is about her). If the message is already standalone, return it unchanged. Output only the query.
 
 Conversation:
 {history}
@@ -56,7 +56,9 @@ class DigitalTwin:
         self.reranker = (TextCrossEncoder(RERANK_MODEL, cache_dir=str(MODEL_CACHE), threads=1)
                          if USE_RERANKER else None)
         self._llm = None
-        self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        self.model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+        # Reasoning models think before answering; keep it short for a chat bot
+        self.extra = {"reasoning_effort": "low"} if "gpt-oss" in self.model else {}
 
     @property
     def llm(self):
@@ -102,7 +104,7 @@ class DigitalTwin:
             return question
         convo = "\n".join(f"{m['role']}: {m['content']}" for m in history)
         resp = self.llm.chat.completions.create(
-            model=self.model, temperature=0, max_tokens=60,
+            model=self.model, temperature=0, max_tokens=300, **self.extra,
             messages=[{"role": "user", "content": REWRITE_PROMPT.format(history=convo, question=question)}],
         )
         return resp.choices[0].message.content.strip() or question
@@ -117,7 +119,7 @@ class DigitalTwin:
         sources = [c["title"] for c, _ in hits]
 
         stream = self.llm.chat.completions.create(
-            model=self.model, temperature=0.3, max_tokens=500, stream=True,
+            model=self.model, temperature=0.3, max_tokens=1200, stream=True, **self.extra,
             messages=[{"role": "system", "content": SYSTEM_PROMPT.format(context=context)},
                       *history, {"role": "user", "content": question}],
         )

@@ -5,11 +5,11 @@ A conversational AI version of me. Ask it about my projects, internships, skills
 ## How it works
 
 ```
-question ─► rewrite follow-ups into a standalone query (Llama via Groq)
+question ─► rewrite follow-ups into a standalone query (LLM via Groq)
          ─► FAISS dense search (MiniLM embeddings, ONNX)  ┐
          ─► BM25 keyword search                        ┴► reciprocal rank fusion
          ─► cross-encoder rerank ─► top 4 chunks
-         ─► Llama 3 on Groq, persona prompt, answers only from context
+         ─► gpt-oss-120b on Groq, persona prompt, answers only from context
          ─► streamed answer + sources in Gradio
 ```
 
