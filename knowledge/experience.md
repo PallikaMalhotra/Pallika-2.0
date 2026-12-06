@@ -1,7 +1,7 @@
 # Work Experience
 
 ## Jio Platforms Limited — AI and Data Intern
-From June 2026 to July 2026 I was an AI and Data Intern at Jio Platforms Limited in Gurugram, India.
+Jio Platforms is my main internship and my most relevant experience. From June 2026 to July 2026 I was an AI and Data Intern at Jio Platforms Limited in Gurugram, India.
 - I optimized wake-word detection pipelines for multimodal speech AI. I profiled bottlenecks and applied 5+ optimization techniques across 3+ model configurations to reduce inference latency and GPU compute costs.
 - I performed exploratory data analysis on audio benchmark datasets using scikit-learn to identify patterns, evaluate model performance, and document results for reproducible experimentation.
 - I built Python ETL pipelines to clean and organise audio datasets and ingest data from Amazon S3 into Snowflake for structured storage and downstream analytics.
